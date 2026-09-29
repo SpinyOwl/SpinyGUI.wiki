@@ -54,12 +54,12 @@ is the canonical runnable version.
 
 ## Choose an integration level
 
-| Need | Start with |
+| Need | Code to start from |
 | --- | --- |
-| A standalone native window with normal defaults | [`NvgLwjglApplication`](#standalone-native-window) and the simple demo |
-| Navigation and modal windows | [`LwjglApplicationHost.owned(...)`](#navigation-and-modal-windows) |
-| SpinyGUI inside an existing GLFW/callback lifecycle | [`LwjglApplicationHost.injected(...)`](#embed-in-an-existing-glfw-application) and attached callback chains |
-| Parsed XML plus named handlers | [`XmlEventBindingLoader`](#parse-xml-with-named-event-handlers) with a caller-owned `HandlerRegistry` |
+| [A standalone native window with normal defaults](#standalone-native-window) | [`HelloWorldExample`](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.demo.simple/src/main/java/com/spinyowl/spinygui/demo/simple/HelloWorldExample.java) |
+| [Navigation and modal windows](#navigation-and-modal-windows) | [`NavigationModalHostExample`](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.demo.simple/src/main/java/com/spinyowl/spinygui/demo/simple/NavigationModalHostExample.java) |
+| [SpinyGUI inside an existing GLFW/callback lifecycle](#embed-in-an-existing-glfw-application) | [`LwjglApplicationHost`](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui/src/main/java/com/spinyowl/spinygui/LwjglApplicationHost.java) and [`EmbeddedCallbackCoexistenceSmoke`](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.demo.simple/src/main/java/com/spinyowl/spinygui/demo/simple/EmbeddedCallbackCoexistenceSmoke.java) |
+| [Parsed XML plus named handlers](#parse-xml-with-named-event-handlers) | [`XmlEventBindingLoader`](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.core/src/main/java/com/spinyowl/spinygui/core/binding/XmlEventBindingLoader.java) and [`HandlerRegistry`](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.core/src/main/java/com/spinyowl/spinygui/core/binding/HandlerRegistry.java) |
 
 ### Navigation and modal windows
 
