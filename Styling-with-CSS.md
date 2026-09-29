@@ -27,6 +27,9 @@ Current documentation covers these important boundaries:
 - bounded scrollbar pseudo-element styling; and
 - `@font-face` parsing and font-family resolution.
 
+For a user-focused explanation and examples of scroll containers and the painted scrollbar subset,
+see [Scrolling and Scrollbars](Scrolling-and-Scrollbars).
+
 For a deep dive, use the source feature guides:
 
 - [Scrollable overflow containers](https://github.com/SpinyOwl/SpinyGUI/blob/develop/docs/features/scrollable-overflow-containers.md)

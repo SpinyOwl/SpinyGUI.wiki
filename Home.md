@@ -13,6 +13,8 @@ rather than as a browser-compatibility promise.
 - [Getting Started](Getting-Started) — prerequisites, a first native window, and the core model.
 - [Running the Demos](Running-the-Demos) — runnable examples and what each one proves.
 - [Styling with CSS](Styling-with-CSS) — support boundaries and the authoritative property matrix.
+- [Controls and Inputs](Controls-and-Inputs) — buttons, checkable controls, and input scope.
+- [Scrolling and Scrollbars](Scrolling-and-Scrollbars) — overflow behavior and the painted styling subset.
 - [XML Event Handlers](XML-Event-Handlers) — optional named bindings for parsed XML.
 - [LWJGL Application Host](LWJGL-Application-Host) — standalone, navigable, and embedded-host composition.
 - [Contributing](Contributing) — project conventions and verification.

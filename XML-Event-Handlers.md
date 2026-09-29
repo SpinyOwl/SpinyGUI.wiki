@@ -10,6 +10,7 @@ binding, or a template framework.
 | --- | --- |
 | `on-action` | `ActionEvent` |
 | `on-click` | `MouseClickEvent` |
+| `on-change` | `ChangeEvent` |
 
 The attribute names are lowercase and handler names must be nonblank. Unsupported attributes are
 ordinary node attributes.
