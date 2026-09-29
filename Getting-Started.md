@@ -15,7 +15,7 @@ Clone the repository and run the smallest windowed example:
 On macOS or Linux, use `./gradlew` instead. The example opens a native GLFW window, so it is not
 a headless test and must be run in a desktop session.
 
-## The minimal model
+## Standalone native window
 
 `NvgLwjglApplication` is the convenience base for an application that owns its window, the normal
 frame pipeline, NanoVG renderer, input bridge, and teardown. Add DOM-like nodes to its `Frame`,
@@ -56,10 +56,70 @@ is the canonical runnable version.
 
 | Need | Start with |
 | --- | --- |
-| A standalone native window with normal defaults | `NvgLwjglApplication` and the simple demo |
-| Navigation and modal windows | `LwjglApplicationHost.owned(...)` |
-| SpinyGUI inside an existing GLFW/callback lifecycle | `LwjglApplicationHost.injected(...)` and attached callback chains |
-| Parsed XML plus named handlers | `XmlEventBindingLoader` with a caller-owned `HandlerRegistry` |
+| A standalone native window with normal defaults | [`NvgLwjglApplication`](#standalone-native-window) and the simple demo |
+| Navigation and modal windows | [`LwjglApplicationHost.owned(...)`](#navigation-and-modal-windows) |
+| SpinyGUI inside an existing GLFW/callback lifecycle | [`LwjglApplicationHost.injected(...)`](#embed-in-an-existing-glfw-application) and attached callback chains |
+| Parsed XML plus named handlers | [`XmlEventBindingLoader`](#parse-xml-with-named-event-handlers) with a caller-owned `HandlerRegistry` |
 
-The application-host choices have important ownership and teardown boundaries; read
-[LWJGL Application Host](LWJGL-Application-Host) before embedding the library in an existing native window.
+### Navigation and modal windows
+
+Choose the owned host when SpinyGUI should create the window, standard services, callback bridge,
+and renderer. The navigator is available to the lifecycle after initialization, so UI callbacks can
+move between frames or show a modal on the current frame.
+
+```java
+Frame initialFrame = new Frame();
+try (LwjglApplicationHost host = LwjglApplicationHost.owned(
+    LwjglApplicationConfiguration.windowed(760, 520, "My application"),
+    initialFrame,
+    8,
+    lifecycle)) {
+  host.run();
+}
+```
+
+The runnable [NavigationModalHostExample](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.demo.simple/src/main/java/com/spinyowl/spinygui/demo/simple/NavigationModalHostExample.java)
+shows `navigator.navigate(...)` and `frame.topLayer().showModal(...)`, including nested modals.
+
+### Embed in an existing GLFW application
+
+Use the injected host when the caller already owns the native window, renderer, services, and loop
+resources. The host uses those dependencies but does not close them; its lifecycle must therefore
+follow the embedding application's teardown rules.
+
+```java
+LwjglApplicationHost host = LwjglApplicationHost.injected(
+    navigator, pipeline, renderer, window, services, clock, lifecycle);
+host.run(); // caller still owns renderer, services, window, and GLFW
+```
+
+For an already-installed callback chain, use an attach-only bridge and retain its registration:
+
+```java
+GlfwSystemEventBridge bridge = GlfwSystemEventBridge.attached(
+    navigator, systemEvents, keyPolicy, callerOwnedChains);
+try (LwjglCallbackInstaller.Registration registration = bridge.install(nativeWindow)) {
+  // Run the caller-owned event loop. Closing registration removes only bridge handlers.
+}
+```
+
+The [embedded callback smoke](https://github.com/SpinyOwl/SpinyGUI/blob/develop/spinygui.demo.simple/src/main/java/com/spinyowl/spinygui/demo/simple/EmbeddedCallbackCoexistenceSmoke.java)
+demonstrates callback coexistence and exact detachment. Read [LWJGL Application Host](LWJGL-Application-Host)
+before composing this path.
+
+### Parse XML with named event handlers
+
+Wrap the normal parser only when parsed XML should refer to caller-owned named handlers. The
+registry remains explicit; this is not reflection-based controller discovery or data binding.
+
+```java
+HandlerRegistry handlers = new HandlerRegistry();
+handlers.register("save", ActionEvent.class, event -> saveDocument());
+
+NodeParser parser = new XmlEventBindingLoader(
+    new DefaultNodeParser(), handlers, XmlEventBindingOptions.defaults());
+Frame frame = parser.fromHtml(
+    "<winframe><button on-action=\"save\">Save</button></winframe>").frame();
+```
+
+See [XML Event Handlers](XML-Event-Handlers) for the supported attributes and missing-handler policy.
